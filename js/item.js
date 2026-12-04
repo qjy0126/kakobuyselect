@@ -43,7 +43,7 @@
     '<div class="item-layout">' +
       '<div class="item-gallery">' +
         (item.trending ? '<span class="item-badge">Trending</span>' : "") +
-        '<img src="' + item.image + '" alt="' + window.escapeHtml(item.title) + '" />' +
+        '<img src="' + (window.imgUrl ? window.imgUrl(item.image) : item.image) + '" alt="' + window.escapeHtml(item.title) + '" />' +
       "</div>" +
       '<aside class="item-info">' +
         '<div class="item-tags">' +

@@ -85243,6 +85243,16 @@ window.itemPath = function itemPath(id, base) {
   return prefix + "item.html?id=" + encodeURIComponent(id);
 };
 
+window.imgUrl = function imgUrl(path) {
+  if (!path) return "";
+  const s = String(path);
+  if (/^data:/i.test(s)) return s;
+  const m = s.match(/img\/products\/[^?#]+/i);
+  if (m) return "https://kakobuyqcsheets.com/" + m[0];
+  if (/^https?:/i.test(s)) return s;
+  return s;
+};
+
 window.productCardHtml = function productCardHtml(p, detailsHref) {
   const href = detailsHref || window.itemPath(p.id);
   const title = window.escapeHtml(p.title);
@@ -85250,7 +85260,7 @@ window.productCardHtml = function productCardHtml(p, detailsHref) {
     '<article class="product-card">' +
       '<div class="product-media">' +
         '<a href="' + href + '">' +
-          '<img src="' + p.image + '" alt="' + title + ' — Kakobuyspreadsheet" loading="lazy" />' +
+          '<img src="' + window.imgUrl(p.image) + '" alt="' + title + ' — Kakobuyspreadsheet" loading="lazy" />' +
         "</a>" +
         '<button class="fav-btn" type="button" aria-label="Save ' + title + '" data-fav="' + p.id + '">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-4.2-9-8.2C1.2 9.5 2.4 6 5.6 5.2 7.6 4.7 9.5 5.5 12 8c2.5-2.5 4.4-3.3 6.4-2.8 3.2.8 4.4 4.3 2.6 7.6C18.5 16.8 12 21 12 21z"/></svg>' +

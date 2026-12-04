@@ -243,7 +243,7 @@
             detailHref(p.id) +
             '">' +
             '<img src="' +
-            p.image +
+            (window.imgUrl ? window.imgUrl(p.image) : p.image) +
             '" alt="" loading="lazy" />' +
             "<div><strong>" +
             window.escapeHtml(p.title) +
